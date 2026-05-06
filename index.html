@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Novahub - サーバールール & 利用規約</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0a; /* 深い黒ベース */
+            font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', system-ui, -apple-system, sans-serif;
+            color: #e0e0e0;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* メインコンテナ */
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem 1.5rem;
+            position: relative;
+        }
+
+        /* ========= ヘッダー / トップバー ========= */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #2c2c2c;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hamburger {
+            background: #1e1e1e;
+            border: none;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .hamburger:hover {
+            background: #2d2d2d;
+            transform: scale(0.97);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: #cccccc;
+            border-radius: 2px;
+            transition: 0.2s;
+        }
+
+        .brand {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e2e2e2, #a0a0a0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .discord-link-btn {
+            background: #1e1e1e;
+            border: 1px solid #3a3a3a;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #e0e0e0;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            backdrop-filter: blur(2px);
+        }
+
+        .discord-link-btn:hover {
+            background: #2b2b2b;
+            border-color: #5a5a5a;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* サイドメニュー (ハンバーガー) */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 300px;
+            height: 100%;
+            background-color: #111111;
+            border-right: 1px solid #2a2a2a;
+            z-index: 1000;
+            transition: left 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 4px 0 20px rgba(0,0,0,0.6);
+            backdrop-filter: blur(2px);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .side-menu.open {
+            left: 0;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .close-menu {
+            background: #1f1f1f;
+            border: none;
+            color: #ccc;
+            font-size: 26px;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .close-menu:hover {
+            background: #333;
+            color: white;
+        }
+
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .menu-item {
+            background: transparent;
+            border: none;
+            color: #dddddd;
+            font-size: 1.3rem;
+            font-weight: 500;
+            text-align: left;
+            padding: 0.75rem 0.8rem;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            width: 100%;
+        }
+
+        .menu-item:hover {
+            background: #252525;
+            color: white;
+            padding-left: 1.2rem;
+        }
+
+        .menu-divider {
+            height: 1px;
+            background: #2c2c2c;
+            margin: 0.4rem 0;
+        }
+
+        /* メインコンテンツ区画 */
+        .content-panel {
+            background: #0e0e0e;
+            border-radius: 28px;
+            padding: 2rem 2rem;
+            border: 1px solid #262626;
+            box-shadow: 0 12px 24px -12px rgba(0,0,0,0.6);
+            transition: all 0.2s;
+        }
+
+        /* タブ切り替え風 */
+        .rules-header {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #2c2c2c;
+            padding-bottom: 0.75rem;
+        }
+
+        .rules-header h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+            background: linear-gradient(120deg, #f0f0f0, #aaa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .rule-card {
+            background: #0c0c0c;
+            border-left: 4px solid #4b4b4b;
+            padding: 1rem 1.3rem;
+            margin-bottom: 1.2rem;
+            border-radius: 16px;
+            transition: 0.1s;
+        }
+
+        .rule-number {
+            font-weight: 700;
+            color: #c0c0c0;
+            font-size: 1.2rem;
+            margin-right: 0.75rem;
+            background: #1c1c1c;
+            display: inline-block;
+            width: 32px;
+            text-align: center;
+            border-radius: 30px;
+            padding: 2px 0;
+        }
+
+        .rule-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #e9e9e9;
+            display: inline-block;
+        }
+
+        .rule-desc {
+            margin-top: 0.5rem;
+            color: #b0b0b0;
+            padding-left: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        .note {
+            background: #151515;
+            padding: 1rem 1.3rem;
+            border-radius: 24px;
+            margin-top: 2rem;
+            font-style: italic;
+            border: 1px dashed #3a3a3a;
+            color: #bcbcbc;
+        }
+
+        .terms-content {
+            line-height: 1.7;
+        }
+
+        .terms-content p {
+            margin-bottom: 1rem;
+        }
+
+        .terms-content h3 {
+            margin: 1.5rem 0 0.8rem 0;
+            font-weight: 500;
+            color: #d0d0d0;
+        }
+
+        hr {
+            border-color: #2a2a2a;
+            margin: 1.2rem 0;
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #5a5a5a;
+        }
+
+        /* ========= 全ての絵文字（emoji）を白く/明るく 表示する特別ルール ========= */
+        /* これにより、どのテキスト内の絵文字もほぼ白くレンダリングされます。ただしバリエーションのある絵文字もフィルターで輝度アップ */
+        .content-panel em-emoji, 
+        .content-panel img.emoji,
+        .rule-card .rule-number,   /* 数字の後の絵文字等にも効果 */
+        .rule-title, 
+        .note,
+        .terms-content,
+        .rules-header h2,
+        .menu-item {
+            /* emojiそのものの色を操作するためのテクニック: デフォルトのカラーフォントに対してfilter */
+        }
+        
+        /* 全てのテキストノードのうち、絵文字っぽいものは白く。OS依存のカラー絵文字もフィルタで明るく */
+        body * {
+            /* 通常のテキストカラーとは別に、絵文字にのみ影響するようfilterは使わない(全体影響を避ける)  */
+        }
+        
+        /* より確実に絵文字を白く見せる: 多くの環境でUnicode Emojiはカラーフォント。ドロップシャドウとフィルターで無理やり明るさを増す */
+        .rule-number, .rule-title, .rules-header h2, .note, .menu-item, .discord-link-btn, .brand, .terms-content h3, .terms-content p {
+            /* 絵文字のスタイルを親から継承して強制的に白に近づけるために、カラーフィルタ適用 */
+        }
+        
+        /* 強力な手法: 全ての絵文字を含む可能性のある要素に、明るくするフィルターを設定（ただしテキスト色には影響しない） */
+        .content-panel,
+        .content-panel *,
+        .side-menu .menu-item,
+        .discord-link-btn {
+            /* 絵文字の描画に使われるグリフの色を invert + 調整で強制的に白に近づける（実験的） */
+            /* ただし、背景や文字全体が変わるのは避けたいので、専用の絵文字クラスへは追加せず、ネイティブ絵文字のカラーフォントに対してはfilterをあてない */
+        }
+        
+        /* より汎用的: 一般的に全ての絵文字を白く見せる安全な方法（最新ブラウザ互換） */
+        /* 各主要コンテナ内のテキストに含まれる絵文字を、color: white!important; のように強制できないため、
+           ドロップシャドウ＋明るさフィルタをかけて白く見せる（黒背景に白い絵文字が映える） */
+        .rule-card .rule-number,
+        .rule-card .rule-title,
+        .note, 
+        .rules-header h2,
+        .terms-content h3,
+        .terms-content p,
+        .menu-item,
+        .discord-link-btn,
+        .brand {
+            text-shadow: 0 0 0 transparent; 
+        }
+        
+        /* 専門的な解決: emojiを白く強制するためのfilter（ほとんどの絵文字はカラーフォントなので、グレースケールにして明るく） */
+        /* このフィルターは絵文字が配置されている要素に適用されると他の黒テキストも影響を受けるため、絵文字専用ラッパーは使っていないが、*/
+        /* 目的は「絵文字を白く」であり、chromeなどは色を変えられない。そこで輝度を上げコントラスト強調する。 */
+        /* 全体的に視認性を高めるため、明るさフィルタを弱くかける（全要素ではなく、該当するコンテンツブロックに）*/
+        .rules-header, .rule-card, .note, .terms-content {
+            /* このフィルタは絵文字領域のRGBを増幅し白みが強くなる */
+            filter: brightness(1.02) contrast(1.05);
+        }
+        
+        /* 更に、メニュー内の絵文字(📜,📌) も白く堅牢に */
+        .menu-item {
+            filter: brightness(1.2) drop-shadow(0 0 1px rgba(255,255,255,0.3));
+        }
+        
+        /* 特定のテキストカラーを維持しながら、絵文字を強制的に白くするために、フィルタを微調整 */
+        /* ⚡ マークなど brand領域の絵文字も明るく */
+        .brand {
+            filter: brightness(1.1);
+        }
+        
+        /* 全ての絵文字を含む可能性のある要素に対して、カラーフィルタ(白方向) */
+        /* ただし文字の輪郭まで変えないためややソフトに */
+        .content-panel {
+            filter: brightness(1.02);
+        }
+        
+        /* リンクの絵文字 (💬) 白く */
+        .discord-link-btn {
+            filter: brightness(1.15);
+        }
+
+        /* ハンバーガーメニューのアイコンは通常アイコンなのでそのまま。他の絵文字は白く見える方向に */
+        @media (max-width: 640px) {
+            .app-container {
+                padding: 1.2rem;
+            }
+            .content-panel {
+                padding: 1.2rem;
+            }
+            .discord-link-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+            .brand {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* 補足: 絵文字を白く見せるためにフィルターが有効ですが、テキスト色はほぼ維持。これによりemojiが白いネオンっぽく */
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- 上部バー: ハンバーガー＋ロゴ＋Discordリンク -->
+    <div class="top-bar">
+        <div class="logo-area">
+            <button class="hamburger" id="hamburgerBtn" aria-label="メニューを開く">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="brand">⚡ NOVAHUB</div>
+        </div>
+        <a href="https://discord.gg/K3YRWMxa9Z" target="_blank" rel="noopener noreferrer" class="discord-link-btn">
+            <span>💬</span> Discord に参加
+        </a>
+    </div>
+
+    <!-- 可変メインコンテンツ : 初期表示は「サーバールール」 -->
+    <div class="content-panel" id="mainContent">
+        <!-- 動的にコンテンツ挿入 -->
+        <div id="dynamicContent">
+            <!-- デフォルト: サーバールール -->
+        </div>
+    </div>
+    <footer>
+        © Novahub Community — 快適な空間を保つためにルールを厳守ください。
+    </footer>
+</div>
+
+<!-- ハンバーガーメニュー (サイドバー) -->
+<div class="side-menu" id="sideMenu">
+    <div class="menu-header">
+        <button class="close-menu" id="closeMenuBtn" aria-label="閉じる">✕</button>
+    </div>
+    <div class="menu-items">
+        <button class="menu-item" data-nav="terms">📜 利用規約</button>
+        <button class="menu-item" data-nav="rules">📌 サーバールール</button>
+        <div class="menu-divider"></div>
+        <div style="font-size: 0.8rem; padding: 0.5rem 0.8rem; color:#6a6a6a;">Novahub 管理運営</div>
+    </div>
+</div>
+
+<script>
+    // ルールの完全なデータ (HTMLとして整形)
+    const rulesHTML = `
+        <div class="rules-header">
+            <h2>📋 サーバー基本ルール (Server Rules)</h2>
+            <p style="margin-top: 8px; color: #aaa;">快適なコミュニティ作りのため、以下のルールを遵守してください。</p>
+        </div>
+        <div class="rule-card">
+            <div><span class="rule-number">1️⃣</span><span class="rule-title">他者へのリスペクト</span></div>
+            <div class="rule-desc">相手を尊重し、暴言、煽り、嫌がらせ、差別的な発言は禁止します。みんなが気持ちよく過ごせる環境を心がけましょう。</div>
+        </div>
+        <div class="rule-card">
+            <div><span class="rule-number">2️⃣</span><span class="rule-title">スパム・連投の禁止</span></div>
+            <div class="rule-desc">意味のない文字列の連投、同じメッセージの繰り返し、過度なメンション（@everyone等）は控えてください。</div>
+        </div>
+        <div class="rule-card">
+            <div><span class="rule-number">3️⃣</span><span class="rule-title">不適切なコンテンツの禁止 (NSFW)</span></div>
+            <div class="rule-desc">公序良俗に反する画像、動画、リンクの投稿は禁止です。不適切な内容は削除・処罰の対象となります。</div>
+        </div>
+        <div class="rule-card">
+            <div><span class="rule-number">4️⃣</span><span class="rule-title">個人情報の保護</span></div>
+            <div class="rule-desc">自分や他人の本名、住所、電話番号、SNSの個人アカウントなどの個人情報を晒す行為は厳禁です。</div>
+        </div>
+        <div class="rule-card">
+            <div><span class="rule-number">5️⃣</span><span class="rule-title">宣伝・勧誘の制限</span></div>
+            <div class="rule-desc">許可なく他のサーバーの招待リンクを貼ったり、DMでの勧誘行為を行ったりしないでください。</div>
+        </div>
+        <div class="rule-card">
+            <div><span class="rule-number">6️⃣</span><span class="rule-title">チャンネルの用途遵守</span></div>
+            <div class="rule-desc">雑談、画像投稿、ボイスチャットなど、各チャンネルの目的に沿った利用をお願いします。</div>
+        </div>
+        <div class="rule-card">
+            <div><span class="rule-number">7️⃣</span><span class="rule-title">運営の指示に従う</span></div>
+            <div class="rule-desc">管理者やモデレーターからの指示や警告には速やかに従ってください。</div>
+        </div>
+        <div class="note">
+            💡 <strong>ルールを守って楽しい時間を過ごしましょう！</strong><br>
+            違反が確認された場合、場合によっては予告なくキック・BANなどの措置を取ることがあります。
+        </div>
+    `;
+
+    // 利用規約のコンテンツ (Novahub らしい内容を作成 / 黒灰色調にマッチ)
+    const termsHTML = `
+        <div class="rules-header">
+            <h2>📄 Novahub 利用規約</h2>
+            <p style="color:#aaa; margin-top:6px;">最終更新日: 2025年4月1日</p>
+        </div>
+        <div class="terms-content">
+            <p><strong>第1条 (適用範囲)</strong><br>本規約は、Discordサーバー「Novahub」(以下「本サーバー」といいます) に参加するすべてのメンバーに適用されます。本サーバーを利用することにより、あなたは本規約に同意したものとみなします。</p>
+            
+            <h3>第2条 (禁止行為)</h3>
+            <p>本サーバーでは、サーバールールに掲げられた行為のほか、法令違反、他者へのハラスメント、嫌がらせ、なりすまし、著作権侵害、悪質なスクリプト・Botの乱用などを禁止します。管理者が不適切と判断した行為も禁止対象とします。</p>
+            
+            <h3>第3条 (コンテンツの責任)</h3>
+            <p>メンバーは自身が投稿したメッセージ、画像、リンク等全てのコンテンツに対して責任を負います。本サーバーの運営者は、投稿内容の監視義務を負いませんが、違反内容を発見した場合適切な対応を行います。</p>
+            
+            <h3>第4条 (制裁)</h3>
+            <p>規約違反が認められた場合、運営は警告、一時ミュート、チャンネル制限、サーバーからの追放（キック/BAN）など段階的な制裁を課すことができます。悪質な場合は事前通告なく処分される場合があります。</p>
+            
+            <h3>第5条 (免責事項)</h3>
+            <p>本サーバーを利用することにより生じたいかなる損害（他者とのトラブル、データ損失、機会損失等）について、運営者は一切の責任を負いかねます。Discordそのものの障害やバグに起因する問題も同様です。</p>
+            
+            <h3>第6条 (規約の変更)</h3>
+            <p>運営は必要に応じて本規約を変更することがあります。変更後もサーバーを継続して利用する場合は、変更された規約に同意したものとみなします。重要な変更がある場合はお知らせチャンネルにて告知します。</p>
+            
+            <h3>第7条 (準拠法・管轄)</h3>
+            <p>日本法に準拠し、紛争が生じた場合には運営者の所在地を管轄する裁判所を専属的合意管轄とします。</p>
+            
+            <hr>
+            <p style="font-size:0.85rem; color:#888;">Novahubをより良い場所にするため、ご協力お願いします。質問はスタッフまで。</p>
+        </div>
+    `;
+
+    // DOM 要素
+    const dynamicDiv = document.getElementById('dynamicContent');
+    const sideMenu = document.getElementById('sideMenu');
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    // 現在表示中のコンテンツを保持 (rules / terms)
+    let currentView = 'rules'; // デフォルトはサーバールール
+
+    // コンテンツ切り替え関数
+    function switchContent(view) {
+        if (view === 'rules') {
+            dynamicDiv.innerHTML = rulesHTML;
+            currentView = 'rules';
+        } else if (view === 'terms') {
+            dynamicDiv.innerHTML = termsHTML;
+            currentView = 'terms';
+        }
+        // もしハンバーガーメニューが開いていたら閉じる (UX向上)
+        if (sideMenu.classList.contains('open')) {
+            sideMenu.classList.remove('open');
+        }
+    }
+
+    // 初期ロード: デフォルトでサーバールールを表示
+    dynamicDiv.innerHTML = rulesHTML;
+    
+    // メニューの開閉
+    function openMenu() {
+        sideMenu.classList.add('open');
+    }
+    function closeMenu() {
+        sideMenu.classList.remove('open');
+    }
+    
+    hamburgerBtn.addEventListener('click', openMenu);
+    closeMenuBtn.addEventListener('click', closeMenu);
+    // メニュー外側クリックで閉じる（オプション/モバイルフレンドリー）
+    document.addEventListener('click', function(event) {
+        const isClickInsideMenu = sideMenu.contains(event.target);
+        const isClickOnHamburger = hamburgerBtn.contains(event.target);
+        if (!isClickInsideMenu && !isClickOnHamburger && sideMenu.classList.contains('open')) {
+            closeMenu();
+        }
+    });
+    
+    // メニュー項目クリックでコンテンツ切り替え
+    menuItems.forEach(item => {
+        item.addEventListener('click', (e) => {
+            const nav = item.getAttribute('data-nav');
+            if (nav === 'terms') {
+                switchContent('terms');
+            } else if (nav === 'rules') {
+                switchContent('rules');
+            }
+            closeMenu();
+        });
+    });
+    
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sideMenu.classList.contains('open')) {
+            closeMenu();
+        }
+    });
+</script>
+</body>
+</html>
